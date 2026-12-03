@@ -1,1 +1,5 @@
 **/.vscode
+*.pdb
+*.exe
+/target/
+/2026/target/

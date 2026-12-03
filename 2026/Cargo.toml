@@ -1,0 +1,24 @@
+[package]
+name = "advent-of-code"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "2026-01-01"
+path = "01/01.rs"
+
+[[bin]]
+name = "2026-01-02"
+path = "01/02.rs"
+
+[[bin]]
+name = "2026-02-01"
+path = "02/01.rs"
+
+[[bin]]
+name = "2026-02-02"
+path = "02/02.rs"
+
+[[bin]]
+name = "2026-03-01"
+path = "03/01.rs"
