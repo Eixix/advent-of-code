@@ -26,6 +26,17 @@ impl RectBoard {
         let row_iter = &mut self.board.iter().map(|row| row[pos_x]).skip(pos_y + 1);
         row_iter.position(|el| el == '#')
     }
+
+    fn find_bottom_partner(&self, pos_x: usize, pos_y: usize, distance: usize) -> Option<bool> {
+        let pos_x_to_search = pos_x + distance;
+        Some(self.board.get(pos_y)?.get(pos_x_to_search)? == &'#')
+    }
+
+    fn find_diagonal_partner(&self, pos_x: usize, pos_y: usize, distance: usize) -> Option<bool> {
+        let pos_x_to_search = pos_x + distance;
+        let pos_y_to_search = pos_y + distance;
+        Some(self.board.get(pos_y_to_search)?.get(pos_x_to_search)? == &'#')
+    }
 }
 
 fn main() -> io::Result<()> {
@@ -44,12 +55,20 @@ fn main() -> io::Result<()> {
     let board = RectBoard::new(lines);
 
     println!("{:?}", &board);
+    let mut rectangles = 0;
 
     for (i, row) in board.board.iter().enumerate() {
         for (j, entry) in row.iter().enumerate() {
             if entry == &'#' {
-                println!("Right: {:?}", board.find_next_right(j, i));
-                println!("Bottom: {:?}", board.find_next_bottom(j, i));
+                let search_radius = board.find_next_right(j, i);
+                match search_radius {
+                    Some(distance) => {
+                        if board.find_bottom_partner(j, i, distance).is_some() {
+                            rectangles += 1;
+                        }
+                    }
+                    None => continue,
+                }
             }
         }
     }
